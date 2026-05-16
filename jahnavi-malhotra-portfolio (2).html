@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jahnavi Malhotra — Content & Strategy Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #F7F4EF;
+    --bg2:    #EFEBE3;
+    --bg3:    #E8E2D8;
+    --ink:    #1A1814;
+    --ink2:   #5A5650;
+    --accent: #2B4C3F;
+    --gold:   #C09A5B;
+    --line:   #D8D2C8;
+    --white:  #FDFCFA;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 56px;
+    background: rgba(247,244,239,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.scrolled { border-color: var(--line); }
+  .nav-logo { font-family: 'Cormorant', serif; font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink2); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-left {
+    background: var(--accent);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 160px 64px 80px; position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: 'JM'; position: absolute; top: -20px; left: -20px;
+    font-family: 'Cormorant', serif; font-size: 300px; font-weight: 700;
+    color: rgba(255,255,255,0.04); line-height: 1; pointer-events: none; letter-spacing: -0.05em;
+  }
+  .hero-tag { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 24px; opacity:0; animation: up 0.7s 0.2s forwards; }
+  .hero-name { font-family: 'Cormorant', serif; font-size: clamp(52px, 6vw, 88px); font-weight: 600; line-height: 0.95; letter-spacing: -0.03em; color: #F7F4EF; opacity:0; animation: up 0.7s 0.35s forwards; }
+  .hero-name em { font-style: italic; color: var(--gold); }
+  .hero-desc { margin-top: 32px; font-size: 15px; line-height: 1.75; color: rgba(255,255,255,0.5); max-width: 340px; opacity:0; animation: up 0.7s 0.5s forwards; }
+  .hero-desc strong { color: rgba(255,255,255,0.85); font-weight:400; }
+  .hero-right { background: var(--bg); display: flex; flex-direction: column; justify-content: flex-end; padding: 160px 64px 80px; }
+  .hero-stats-label { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink2); margin-bottom: 32px; opacity:0; animation: up 0.7s 0.6s forwards; }
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; opacity:0; animation: up 0.7s 0.75s forwards; }
+  .hs-val { font-family: 'Cormorant', serif; font-size: clamp(38px, 4vw, 56px); font-weight: 700; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+  .hs-val span { color: var(--accent); }
+  .hs-key { font-size: 12px; color: var(--ink2); margin-top: 6px; line-height: 1.5; }
+  .hero-cta { margin-top: 56px; opacity:0; animation: up 0.7s 0.9s forwards; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.25s; border: 1px solid var(--ink); color: var(--ink); background: transparent; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #F7F4EF; }
+  .btn-accent:hover { background: var(--ink); border-color: var(--ink); }
+  @keyframes up { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+
+  section { padding: 100px 56px; }
+  .s-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 14px; }
+  .s-label::before { content:''; width:28px; height:1px; background:var(--accent); }
+  .s-title { font-family: 'Cormorant', serif; font-size: clamp(38px, 5vw, 68px); font-weight: 600; line-height: 1.0; letter-spacing: -0.025em; margin-bottom: 56px; }
+  .s-title em { font-style: italic; color: var(--accent); }
+
+  .work-section { background: var(--white); }
+  .cafes-list { display: flex; flex-direction: column; gap: 2px; }
+  .cafe-row { background: var(--bg); border: 1px solid var(--line); display: grid; grid-template-columns: 56px 1fr auto; align-items: start; gap: 40px; padding: 44px 48px; transition: background 0.25s, border-color 0.25s; position: relative; overflow: hidden; }
+  .cafe-row::after { content:''; position: absolute; bottom:0; left:0; height: 2px; width:0; background: var(--accent); transition: width 0.4s ease; }
+  .cafe-row:hover { background: var(--white); border-color: #c8c2b8; }
+  .cafe-row:hover::after { width: 100%; }
+  .cafe-idx { font-family: 'Cormorant', serif; font-size: 15px; font-weight: 600; color: var(--ink2); padding-top: 4px; }
+  .cafe-handle { font-family: 'Cormorant', serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .cafe-handle a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
+  .cafe-handle a:hover { color: var(--accent); }
+  .cafe-name { font-size: 13px; color: var(--ink2); margin-bottom: 16px; }
+  .cafe-desc { font-size: 14px; line-height: 1.75; color: var(--ink2); max-width: 560px; }
+  .cafe-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+  .pill { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 99px; }
+  .cafe-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; min-width: 220px; padding-top: 4px; }
+  .metric-val { font-family: 'Cormorant', serif; font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: var(--ink); }
+  .metric-val span { color: var(--accent); }
+  .metric-key { font-size: 11px; color: var(--ink2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px; }
+
+  .writing-section { background: var(--bg); }
+  .writing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .writing-card { background: var(--white); border: 1px solid var(--line); padding: 52px; transition: border-color 0.25s; }
+  .writing-card:hover { border-color: #b8b0a4; }
+  .wc-tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; display: flex; align-items: center; gap: 10px; }
+  .wc-tag::before { content:''; width:20px; height:1px; background:var(--accent); }
+  .wc-title { font-family: 'Cormorant', serif; font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 20px; }
+  .wc-title em { font-style: italic; color: var(--accent); }
+  .wc-body { font-size: 14px; line-height: 1.8; color: var(--ink2); margin-bottom: 16px; }
+  .wc-body strong { color: var(--ink); font-weight: 500; }
+  .wc-stat { border-top: 1px solid var(--line); padding-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+  .wc-val { font-family: 'Cormorant', serif; font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .wc-val span { color: var(--accent); }
+  .wc-key { font-size: 11px; color: var(--ink2); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+  .wc-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 13px; color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; transition: opacity 0.2s; }
+  .wc-link:hover { opacity: 0.65; }
+  .founder-strip { background: var(--bg2); border: 1px solid var(--line); padding: 28px 36px; display: flex; align-items: center; gap: 20px; margin-bottom: 28px; }
+  .founder-init { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: var(--white); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant', serif; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+  .founder-n { font-size: 15px; font-weight: 500; margin-bottom: 2px; }
+  .founder-r { font-size: 12px; color: var(--ink2); }
+
+  .about-section { background: var(--accent); color: #F7F4EF; }
+  .about-section .s-label { color: var(--gold); }
+  .about-section .s-label::before { background: var(--gold); }
+  .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: start; }
+  .about-section .s-title { margin-bottom: 0; color: #F7F4EF; }
+  .about-section .s-title em { color: var(--gold); }
+  .about-right { padding-top: 100px; }
+  .about-p { font-size: 15px; line-height: 1.85; color: rgba(255,255,255,0.6); margin-bottom: 20px; }
+  .about-p strong { color: rgba(255,255,255,0.9); font-weight: 400; }
+  .about-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:36px; }
+  .a-tag { font-size: 11px; letter-spacing:0.08em; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.5); padding: 6px 14px; transition: all 0.2s; }
+  .a-tag:hover { border-color: var(--gold); color: var(--gold); }
+  .about-info { margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.12); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ai-val { font-family: 'Cormorant', serif; font-size: 44px; font-weight: 700; letter-spacing:-0.03em; line-height:1; color:#F7F4EF; }
+  .ai-val span { color: var(--gold); }
+  .ai-key { font-size: 12px; color: rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.08em; margin-top:4px; }
+
+  .contact-section { background: var(--white); display: grid; grid-template-columns: 1fr 1fr; }
+  .contact-left { padding: 100px 56px; border-right: 1px solid var(--line); }
+  .contact-right { padding: 100px 56px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .contact-section .s-title { margin-bottom: 16px; }
+  .contact-sub { font-size: 15px; color: var(--ink2); line-height: 1.7; }
+  .c-link { display: flex; align-items: center; gap: 16px; padding: 20px 24px; background: var(--bg); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: 14px; transition: all 0.2s; }
+  .c-link:hover { background: var(--accent); color: #F7F4EF; border-color: var(--accent); }
+  .c-link:hover .c-icon { color: var(--gold); }
+  .c-icon { color: var(--accent); transition: color 0.2s; flex-shrink:0; }
+  .c-link-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; opacity: 0.5; }
+
+  footer { background: var(--ink); padding: 28px 56px; display: flex; justify-content: space-between; align-items: center; }
+  .f-logo { font-family: 'Cormorant', serif; font-weight: 700; font-size: 18px; color: #F7F4EF; letter-spacing: -0.02em; }
+  .f-logo span { color: var(--gold); }
+  .f-copy { font-size: 12px; color: #555; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { min-height: 60vh; padding: 120px 32px 56px; }
+    .hero-right { padding: 56px 32px; }
+    section { padding: 72px 24px; }
+    .cafe-row { grid-template-columns: 40px 1fr; padding: 32px 24px; gap: 20px; }
+    .cafe-metrics { display: none; }
+    .writing-grid { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; gap: 48px; }
+    .about-right { padding-top: 0; }
+    .contact-section { grid-template-columns: 1fr; }
+    .contact-left { border-right: none; border-bottom: 1px solid var(--line); padding: 72px 24px; }
+    .contact-right { padding: 48px 24px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="nav-logo" href="#">Jahnavi Malhotra<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">Instagram</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Content Strategy &amp; Ghostwriting · Lucknow, India</div>
+    <h1 class="hero-name">Jahnavi<br><em>Malhotra</em></h1>
+    <p class="hero-desc">
+      I manage Instagram accounts <strong>strategically</strong> — not just by posting, but by understanding positioning, audience psychology, and what actually makes people stop scrolling. I also ghostwrite for <strong>founders on LinkedIn.</strong>
+    </p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats-label">Selected highlights</div>
+    <div class="hero-stats">
+      <div>
+        <div class="hs-val">1M<span>+</span></div>
+        <div class="hs-key">Impressions on my own LinkedIn content</div>
+      </div>
+      <div>
+        <div class="hs-val">387<span>K</span></div>
+        <div class="hs-key">Ad views for a café in 90 days</div>
+      </div>
+      <div>
+        <div class="hs-val">3</div>
+        <div class="hs-key">Café Instagram accounts managed</div>
+      </div>
+      <div>
+        <div class="hs-val">99<span>K</span></div>
+        <div class="hs-key">Engagements across campaigns</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-accent">Get in touch &nbsp;→</a>
+    </div>
+  </div>
+</div>
+
+<!-- INSTAGRAM WORK -->
+<section class="work-section" id="work">
+  <div class="s-label">Instagram</div>
+  <h2 class="s-title">Accounts I've built<br>&amp; <em>managed</em></h2>
+  <div class="cafes-list">
+
+    <div class="cafe-row">
+      <div class="cafe-idx">01</div>
+      <div class="cafe-main">
+        <div class="cafe-handle"><a href="https://www.instagram.com/vaidyamcafe/" target="_blank">@vaidyamcafe</a></div>
+        <div class="cafe-name">Vaidyam Café — Lucknow</div>
+        <div class="cafe-desc">Heritage café brand rooted in Lucknow's culture. Developed and executed a full content and paid ads strategy — building a system across Reels, carousels, and Stories that balanced nostalgia with modern storytelling formats.</div>
+        <div class="cafe-pills">
+          <span class="pill">Reels</span><span class="pill">Carousels</span><span class="pill">Story flows</span><span class="pill">Paid ads</span><span class="pill">Content planning</span>
+        </div>
+      </div>
+      <div class="cafe-metrics">
+        <div><div class="metric-val">387<span>K</span></div><div class="metric-key">Ad Views · 90 days</div></div>
+        <div><div class="metric-val">258<span>K</span></div><div class="metric-key">Reach</div></div>
+        <div><div class="metric-val">99<span>K</span></div><div class="metric-key">Engagements</div></div>
+        <div><div class="metric-val">8.1<span>K</span></div><div class="metric-key">Link Clicks</div></div>
+      </div>
+    </div>
+
+    <div class="cafe-row">
+      <div class="cafe-idx">02</div>
+      <div class="cafe-main">
+        <div class="cafe-handle"><a href="https://www.instagram.com/ganacheindia/" target="_blank">@ganacheindia</a></div>
+        <div class="cafe-name">Ganache India — Desserts &amp; Patisserie</div>
+        <div class="cafe-desc">Premium dessert brand requiring a visual-first, texture-led content strategy. Built a feed identity centred on indulgence — managing Reels, static posts, and Stories with a consistent aesthetic and impulse-friendly content flow.</div>
+        <div class="cafe-pills">
+          <span class="pill">Visual strategy</span><span class="pill">Product reels</span><span class="pill">Feed consistency</span><span class="pill">Engagement</span>
+        </div>
+      </div>
+      <div class="cafe-metrics">
+        <div><div class="metric-val">13.2<span>K</span></div><div class="metric-key">Views · 90 days</div></div>
+        <div><div class="metric-val">1.8<span>K</span></div><div class="metric-key">Accounts Reached</div></div>
+        <div><div class="metric-val">654</div><div class="metric-key">Top Reel Views</div></div>
+        <div><div class="metric-val">50<span>%</span></div><div class="metric-key">Stories viewership</div></div>
+      </div>
+    </div>
+
+    <div class="cafe-row">
+      <div class="cafe-idx">03</div>
+      <div class="cafe-main">
+        <div class="cafe-handle"><a href="https://www.instagram.com/offlinecafelucknow/" target="_blank">@offlinecafelucknow</a></div>
+        <div class="cafe-name">Offline Cafe — Lucknow</div>
+        <div class="cafe-desc">Community-first café brand. Focused on Reels-led growth to consistently pull in non-followers while keeping existing community engaged. Drove a 47% increase in accounts reached through format experimentation and trend-aware content.</div>
+        <div class="cafe-pills">
+          <span class="pill">Reel strategy</span><span class="pill">Community content</span><span class="pill">Trend research</span><span class="pill">Consistency</span>
+        </div>
+      </div>
+      <div class="cafe-metrics">
+        <div><div class="metric-val">17<span>K</span></div><div class="metric-key">Views · 90 days</div></div>
+        <div><div class="metric-val"><span>+</span>47<span>%</span></div><div class="metric-key">Reach growth</div></div>
+        <div><div class="metric-val">1.9<span>K</span></div><div class="metric-key">Top Reel Views</div></div>
+        <div><div class="metric-val">45<span>%</span></div><div class="metric-key">Reels viewership</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="writing-section" id="writing">
+  <div class="s-label">Writing</div>
+  <h2 class="s-title">Words that<br><em>move</em> people</h2>
+  <div class="writing-grid">
+
+    <div class="writing-card">
+      <div class="wc-tag">My LinkedIn · Content performance</div>
+      <h3 class="wc-title">1 million<br><em>impressions</em><br>in 12 months.</h3>
+      <p class="wc-body">I've been writing on LinkedIn since 2025 — building my own voice, testing what resonates, and genuinely understanding how thought leadership content grows. The result is a profile that crossed <strong>1,028,179 impressions</strong> in 12 months, reaching over <strong>427,000 members</strong> — entirely organic.</p>
+      <p class="wc-body">This is what I bring when I write for founders: I've done it on my own account first.</p>
+      <div class="wc-stat">
+        <div><div class="wc-val">1.02<span>M</span></div><div class="wc-key">Total Impressions</div></div>
+        <div><div class="wc-val">427<span>K</span></div><div class="wc-key">Members Reached</div></div>
+        <div style="grid-column:1/-1">
+          <div class="wc-val" style="font-size:28px;">4,291<span>%</span></div>
+          <div class="wc-key">Growth vs. prior year</div>
+        </div>
+      </div>
+      <a href="https://www.linkedin.com/in/jahnavimalhotra/" target="_blank" class="wc-link">View my LinkedIn →</a>
+    </div>
+
+    <div class="writing-card">
+      <div class="wc-tag">Ghostwriting · Founder-led brand</div>
+      <h3 class="wc-title">Writing in<br>someone else's<br><em>voice.</em></h3>
+      <div class="founder-strip">
+        <div class="founder-init">KS</div>
+        <div>
+          <div class="founder-n">Krishika Shah</div>
+          <div class="founder-r">Director, Evolve Artisanal · Mumbai · 10,000+ followers</div>
+        </div>
+      </div>
+      <p class="wc-body">I ghostwrote LinkedIn content for <strong>Krishika Shah</strong>, founder of Evolve Interiors &amp; Exteriors Solutions LLP. The work involved studying her positioning in the luxury interiors space, developing a consistent content voice, and producing posts that felt authentically hers.</p>
+      <p class="wc-body">Ghostwriting isn't just writing — it's listening closely enough to disappear into someone else's perspective.</p>
+      <a href="https://docs.google.com/document/d/1CYDCWA7d48dFH_N4CTq7xdwafOC2EHm06r61QbKJn4Q/edit?usp=sharing" target="_blank" class="wc-link">View sample ghostwritten content →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div>
+      <div class="s-label">About</div>
+      <h2 class="s-title">Not just someone<br>who <em>posts content.</em></h2>
+      <div class="about-info">
+        <div><div class="ai-val">3<span>+</span></div><div class="ai-key">Café accounts managed</div></div>
+        <div><div class="ai-val">1M<span>+</span></div><div class="ai-key">LinkedIn impressions</div></div>
+      </div>
+    </div>
+    <div class="about-right">
+      <p class="about-p">I'm Jahnavi, based in <strong>Lucknow.</strong> I work at the intersection of content strategy and brand storytelling — understanding that the real job isn't posting, it's positioning.</p>
+      <p class="about-p">Managing Instagram accounts for cafés across Lucknow's food scene taught me how to build brands that feel <strong>consistent, alive, and intentional</strong> — not just busy. I understand what makes people stop scrolling, which formats work for which audiences, and how to keep a content system running without losing the brand's voice.</p>
+      <p class="about-p">I also write — both in my own name on LinkedIn and as a ghostwriter for founders who need someone to translate expertise into content that builds real authority.</p>
+      <div class="about-tags">
+        <div class="a-tag">Instagram Positioning</div>
+        <div class="a-tag">Content Flow</div>
+        <div class="a-tag">Audience Psychology</div>
+        <div class="a-tag">Hooks &amp; Retention</div>
+        <div class="a-tag">Reel Coordination</div>
+        <div class="a-tag">Story Strategy</div>
+        <div class="a-tag">LinkedIn Writing</div>
+        <div class="a-tag">Founder Branding</div>
+        <div class="a-tag">Trend Research</div>
+        <div class="a-tag">Short-form Psychology</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-left">
+    <div class="s-label">Contact</div>
+    <h2 class="s-title">Let's<br><em>talk.</em></h2>
+    <p class="contact-sub">Open to the right opportunity. Reach out with what you're building.</p>
+  </div>
+  <div class="contact-right">
+    <a href="mailto:malhotrajahnavi10@gmail.com" class="c-link">
+      <svg class="c-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <div><div class="c-link-label">Email</div><div>malhotrajahnavi10@gmail.com</div></div>
+    </a>
+    <a href="https://www.linkedin.com/in/jahnavimalhotra/" target="_blank" class="c-link">
+      <svg class="c-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      <div><div class="c-link-label">LinkedIn</div><div>linkedin.com/in/jahnavimalhotra</div></div>
+    </a>
+    <a href="https://www.instagram.com/vaidyamcafe/" target="_blank" class="c-link">
+      <svg class="c-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <div><div class="c-link-label">Sample Instagram work</div><div>@vaidyamcafe</div></div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="f-logo">Jahnavi Malhotra<span>.</span></div>
+  <div class="f-copy">Content Strategist · Lucknow, India · 2026</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+</script>
+</body>
+</html>
